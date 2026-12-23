@@ -17,8 +17,11 @@ test.describe('Product Detail Page', () => {
     await expect(productName).toBeVisible();
     await expect(productName).toHaveText(/.+/);
 
-    // Check product image
-    const productImage = page.locator('[class*="product-image"] img');
+    // Scoped to the detail view: the product cards use the same class name and
+    // stay on the page until the lazy detail route loads.
+    const productImage = page.locator(
+      '[class*="product-detail"] [class*="product-image"] img',
+    );
     await expect(productImage).toBeVisible();
 
     // Check product price

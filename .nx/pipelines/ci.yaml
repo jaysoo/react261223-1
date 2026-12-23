@@ -8,19 +8,12 @@ on:
   pull-requests:
     event: PR
 
-worker-templates:
-  default:
-    # Totals per size. The main job also runs tasks, so the peak is 3 VMs.
-    small: 1 linux-medium-js
-    medium: 1 linux-medium-js
-    large: 2 linux-medium-js
-    stop-after: [e2e]
-
 jobs:
   main:
     # Installs Node 24, the pinned pnpm, dependencies and Playwright browsers
     runs-on: linux-medium-js
-    workers: default
+    # No extra workers: a full run finishes before they can boot. Add `workers`
+    # here once uncached runs take several minutes.
     steps:
       # NX_BASE and NX_HEAD are set by Nx Cloud CI
       - name: Check formatting
