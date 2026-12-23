@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://cloud.nx.app/nx-cloud/static/schemas/workflow.schema.json
+name: CI
+
+on:
+  main-pushes:
+    event: PUSH
+    branches: [main]
+  pull-requests:
+    event: PR
+
+jobs:
+  main:
+    # Installs Node 24, the pinned pnpm, dependencies and Playwright browsers
+    runs-on: linux-medium-js
+    # No extra workers: a full run finishes before they can boot. Add `workers`
+    # here once uncached runs take several minutes.
+    steps:
+      # NX_BASE and NX_HEAD are set by Nx Cloud CI
+      - name: Check formatting
+        run: pnpm exec nx format:check
+      # e2e stays unsplit: all 21 tests take a few seconds in total
+      - name: Lint, test, build, typecheck and e2e
+        run: pnpm exec nx run-many -t lint test build typecheck e2e
